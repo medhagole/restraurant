@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block title %}Home | FoodExpress{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<div class="text-white text-center"
+     style="background: url('{{ url_for('static', filename='images/banner.jpg') }}') center/cover no-repeat; height:80vh; display:flex; align-items:center; justify-content:center;">
+
+    <div>
+        <h1 class="fw-bold">Delicious Food Delivered Fast</h1>
+        <p>Order from your favorite restaurants near you</p>
+        <a href="/menu" class="btn btn-warning mt-3">Explore Menu</a>
+    </div>
+</div>
+
+<!-- BEST SELLERS SECTION -->
+<div class="container mt-5 mb-5">
+
+    <div class="text-center mb-4">
+        <h2 class="fw-bold">🔥 Best Sellers</h2>
+        <p class="text-muted">Most loved dishes by our customers</p>
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-md-3 col-sm-6">
+            <div class="card h-100">
+                <img src="{{ url_for('static', filename='images/butter.avif') }}"
+                     class="card-img-top" style="height:200px; object-fit:cover;">
+                <div class="card-body text-center">
+                    <h6 class="fw-bold">Butter Chicken</h6>
+                    <p class="text-danger fw-bold">₹349</p>
+                    <a href="/menu" class="btn btn-sm btn-warning">Order Now</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 col-sm-6">
+            <div class="card h-100">
+                <img src="{{ url_for('static', filename='images/chikenbiryani.avif') }}"
+                     class="card-img-top" style="height:200px; object-fit:cover;">
+                <div class="card-body text-center">
+                    <h6 class="fw-bold">Chicken Biryani</h6>
+                    <p class="text-danger fw-bold">₹299</p>
+                    <a href="/menu" class="btn btn-sm btn-warning">Order Now</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 col-sm-6">
+            <div class="card h-100">
+                <img src="{{ url_for('static', filename='images/cheese.avif') }}"
+                     class="card-img-top" style="height:200px; object-fit:cover;">
+                <div class="card-body text-center">
+                    <h6 class="fw-bold">Cheese Burst Pizza</h6>
+                    <p class="text-danger fw-bold">₹449</p>
+                    <a href="/menu" class="btn btn-sm btn-warning">Order Now</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 col-sm-6">
+            <div class="card h-100">
+                <img src="{{ url_for('static', filename='images/chickenburger.avif') }}"
+                     class="card-img-top" style="height:200px; object-fit:cover;">
+                <div class="card-body text-center">
+                    <h6 class="fw-bold">Chicken Burger</h6>
+                    <p class="text-danger fw-bold">₹199</p>
+                    <a href="/menu" class="btn btn-sm btn-warning">Order Now</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div class="container mt-5 text-center">
+    <h2 class="fw-bold">Why Choose Us?</h2>
+    <div class="row mt-4">
+        <div class="col-md-4">
+            <h5>⚡ Fast Delivery</h5>
+            <p>Quick & hot food delivery at your doorstep.</p>
+        </div>
+        <div class="col-md-4">
+            <h5>🍽️ Premium Quality</h5>
+            <p>Fresh ingredients and top chefs.</p>
+        </div>
+        <div class="col-md-4">
+            <h5>💳 Easy Payment</h5>
+            <p>Multiple secure payment options.</p>
+        </div>
+    </div>
+</div>
+
+
+{% endblock %}

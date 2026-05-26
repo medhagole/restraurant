@@ -1,0 +1,79 @@
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f8f9fa;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar {
+    background: linear-gradient(45deg, #ff512f, #dd2476);
+}
+
+.btn-gradient {
+    background: linear-gradient(45deg, #ff512f, #dd2476);
+    color: white;
+    border: none;
+    border-radius: 30px;
+    padding: 8px 20px;
+    transition: 0.3s;
+}
+
+.btn-gradient:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.card {
+    border-radius: 20px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+ .card:hover { 
+    transform: translateY(-5px);
+} 
+
+.hero {
+    background: url('\static\images\banner.jpg') center/cover;
+    height: 70vh;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+/* Smooth fade animation */
+.card {
+    transition: all 0.3s ease-in-out;
+}
+
+.card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+}
+
+/* Button animation */
+.btn-gradient {
+    transition: all 0.3s ease-in-out;
+}
+
+.btn-gradient:hover {
+    transform: scale(1.07);
+}
+
+
+
+/* Floating effect for hero text */
+.hero h1 {
+    animation: floatText 3s ease-in-out infinite alternate;
+}
+
+@keyframes floatText {
+    from { transform: translateY(0px); }
+    to { transform: translateY(-10px); }
+}
+
+.footer{
+   background: linear-gradient(45deg, #ff512f, #dd2476); 
+}

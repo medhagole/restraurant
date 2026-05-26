@@ -1,0 +1,115 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container mt-4">
+
+    <!-- PAGE TITLE -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="fw-bold">Admin Dashboard</h3>
+        <a href="/admin/menu" class="btn btn-gradient">Manage Menu</a>
+    </div>
+
+    <!-- DASHBOARD CARDS -->
+    <div class="row g-4">
+
+        <div class="col-md-4">
+            <div class="card p-4 text-center shadow border-0">
+                <h6 class="text-muted">Total Orders</h6>
+                <h2 class="fw-bold text-primary">{{ total_orders }}</h2>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card p-4 text-center shadow border-0">
+                <h6 class="text-muted">Total Revenue</h6>
+                <h2 class="fw-bold text-success">₹ {{ revenue }}</h2>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card p-4 text-center shadow border-0">
+                <h6 class="text-muted">Active Orders</h6>
+                <h2 class="fw-bold text-danger">{{ active }}</h2>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ORDERS TABLE -->
+    <div class="card mt-5 shadow-lg border-0">
+        <div class="card-body">
+
+            <h5 class="fw-bold mb-3">All Orders</h5>
+
+            <div class="table-responsive">
+                <table class="table align-middle">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>Order ID</th>
+                            <th>User ID</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                            <th>Update Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for order in orders %}
+                        <tr>
+
+                            <td>#{{ order.id }}</td>
+                            <td>{{ order.user_id }}</td>
+                            <td class="fw-bold">₹ {{ order.total_amount }}</td>
+
+                            <!-- STATUS BADGE -->
+                            <td>
+                                {% if order.status == "Pending" %}
+                                    <span class="badge bg-secondary">{{ order.status }}</span>
+                                {% elif order.status == "Preparing" %}
+                                    <span class="badge bg-warning text-dark">{{ order.status }}</span>
+                                {% elif order.status == "Ready" %}
+                                    <span class="badge bg-info text-dark">{{ order.status }}</span>
+                                {% elif order.status == "Delivered" %}
+                                    <span class="badge bg-success">{{ order.status }}</span>
+                                {% endif %}
+                            </td>
+
+                            <td>{{ order.created_at }}</td>
+
+                            <!-- UPDATE BUTTONS -->
+                            <td>
+                                <div class="d-flex flex-wrap gap-2">
+
+                                    <a href="/admin/update_status/{{ order.id }}/Preparing"
+                                       class="btn btn-sm btn-outline-warning">
+                                        Preparing
+                                    </a>
+
+                                    <a href="/admin/update_status/{{ order.id }}/Ready"
+                                       class="btn btn-sm btn-outline-info">
+                                        Ready
+                                    </a>
+
+                                    <a href="/admin/update_status/{{ order.id }}/Delivered"
+                                       class="btn btn-sm btn-outline-success">
+                                        Delivered
+                                    </a>
+
+                                </div>
+                            </td>
+
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container mt-4">
+    <h3 class="fw-bold mb-4">Your Cart</h3>
+
+    {% if items %}
+    <div class="card p-4 shadow-lg">
+        <table class="table align-middle">
+            <tr>
+                <th>Item</th>
+                <th>Quantity</th>
+                <th>Subtotal</th>
+                <th></th>
+            </tr>
+
+            {% for item in items %}
+            <tr>
+                <td>{{ item.name }}</td>
+                <td>
+                    <div class="d-flex align-items-center">
+                        <a href="/update_cart/{{ item.id }}/decrease" 
+                           class="btn btn-sm btn-outline-danger me-2">-</a>
+
+                        <span class="fw-bold">{{ item.quantity }}</span>
+
+                        <a href="/update_cart/{{ item.id }}/increase" 
+                           class="btn btn-sm btn-outline-success ms-2">+</a>
+                    </div>
+                </td>
+                <td>₹ {{ item.subtotal }}</td>
+                <td>
+                    <a href="/update_cart/{{ item.id }}/remove" 
+                       class="btn btn-sm btn-outline-dark">Remove</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <div class="text-end">
+            <h4 class="fw-bold">Grand Total: ₹ {{ total }}</h4>
+            <a href="/checkout" class="btn btn-gradient mt-2">Checkout</a>
+        </div>
+    </div>
+    {% else %}
+        <div class="alert alert-danger w-25">Your cart is empty.</div>
+    {% endif %}
+</div>
+
+{% endblock %}
